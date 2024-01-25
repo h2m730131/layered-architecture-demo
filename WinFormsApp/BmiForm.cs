@@ -15,12 +15,18 @@ namespace WinFormsApp
 
         private void calculateButton_Click(object sender, EventArgs e)
         {
-            double height = double.Parse(heightTextBox.Text) / 100; // convert cm to m
-            double weight = double.Parse(weightTextBox.Text);
-            double bmi = weight / (height * height);
-            bmi = Math.Round(bmi, 2); // round to 2 decimal places
-            resultTextBox.Text = bmi.ToString();
-            _bmiHistory.Add(bmi);
+            try
+            {
+                double height = double.Parse(heightTextBox.Text) / 100; // convert cm to m
+                double weight = double.Parse(weightTextBox.Text);
+                double bmi = weight / (height * height);
+                bmi = Math.Round(bmi, 2); // round to 2 decimal places
+                resultTextBox.Text = bmi.ToString();
+                _bmiHistory.Add(bmi);
+            }
+            catch (Exception ex)
+            {
+            }
         }
 
         private void clearButton_Click(object sender, EventArgs e)

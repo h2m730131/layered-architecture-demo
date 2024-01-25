@@ -8,7 +8,7 @@ namespace WinFormsApp
     public partial class BmiForm : Form
     {
         private readonly List<double> _bmiHistory = new();
-        private readonly Bmi _bmi = new();
+        private readonly IBmi _bmi = new MetricBmi();
 
         public BmiForm()
         {

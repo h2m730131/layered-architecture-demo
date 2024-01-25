@@ -7,11 +7,11 @@ namespace ConsoleApp
     {
         static void Main(string[] args)
         {
-            var bmi = new Bmi();
+            IBmi bmi = new StandardBmi();
 
             while (true)
             {
-                Console.Write("Enter height (cm), or enter `q` to quit: ");
+                Console.Write("Enter height (inches), or enter `q` to quit: ");
                 var input = Console.ReadLine();
                 // input q to quit
                 if (input == "q")
@@ -20,7 +20,7 @@ namespace ConsoleApp
                 }
                 var height = double.Parse(input);
 
-                Console.Write("Enter weight (kg): ");
+                Console.Write("Enter weight (pounds): ");
                 var weight = double.Parse(Console.ReadLine());
 
                 var result = bmi.Calculate(height, weight);

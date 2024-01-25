@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace WinFormsApp
+namespace Business
 {
     public class Bmi
     {

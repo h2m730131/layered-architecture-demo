@@ -7,11 +7,13 @@ namespace WinFormsApp
     public partial class BmiForm : Form
     {
         private readonly List<double> _bmiHistory = new();
+        private readonly Bmi _bmi = new();
 
         public BmiForm()
         {
             InitializeComponent();
         }
+
 
         private void calculateButton_Click(object sender, EventArgs e)
         {
@@ -19,7 +21,7 @@ namespace WinFormsApp
             {
                 var height = double.Parse(heightTextBox.Text);
                 var weight = double.Parse(weightTextBox.Text);
-                var bmi = CalculateBmi(height, weight);
+                var bmi = _bmi.Calculate(height, weight);
                 resultTextBox.Text = bmi.ToString();
 
                 _bmiHistory.Add(bmi);
@@ -28,15 +30,6 @@ namespace WinFormsApp
             {
                 MessageBox.Show(ex.ToString(), nameof(calculateButton_Click));
             }
-        }
-
-        private double CalculateBmi(double height, double weight)
-        {
-            height /= 100; // convert to meters
-            double bmi = weight / (height * height);
-            bmi = Math.Round(bmi, 2); // round to 2 decimal places
-
-            return bmi;
         }
 
         private void clearButton_Click(object sender, EventArgs e)

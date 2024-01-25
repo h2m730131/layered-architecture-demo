@@ -26,6 +26,7 @@ namespace WinFormsApp
             }
             catch (Exception ex)
             {
+                MessageBox.Show(ex.ToString(), nameof(calculateButton_Click));
             }
         }
 

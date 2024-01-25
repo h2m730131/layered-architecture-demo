@@ -17,17 +17,26 @@ namespace WinFormsApp
         {
             try
             {
-                double height = double.Parse(heightTextBox.Text) / 100; // convert cm to m
-                double weight = double.Parse(weightTextBox.Text);
-                double bmi = weight / (height * height);
-                bmi = Math.Round(bmi, 2); // round to 2 decimal places
+                var height = double.Parse(heightTextBox.Text);
+                var weight = double.Parse(weightTextBox.Text);
+                var bmi = CalculateBmi(height, weight);
                 resultTextBox.Text = bmi.ToString();
+
                 _bmiHistory.Add(bmi);
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.ToString(), nameof(calculateButton_Click));
             }
+        }
+
+        private double CalculateBmi(double height, double weight)
+        {
+            height /= 100; // convert to meters
+            double bmi = weight / (height * height);
+            bmi = Math.Round(bmi, 2); // round to 2 decimal places
+
+            return bmi;
         }
 
         private void clearButton_Click(object sender, EventArgs e)
